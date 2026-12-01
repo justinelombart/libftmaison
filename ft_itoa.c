@@ -41,11 +41,9 @@ char	*ft_itoa(int n)
 	long	nb;
 
 	len = ft_len(n);
-	str = malloc(sizeof(char) * (len));
+	str = malloc(sizeof(char) * (len + 1));
 	if (!str)
-	{
 		return (NULL);
-	}
 	str[len] = '\0';
 	len --;
 	nb = n;

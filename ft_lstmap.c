@@ -25,7 +25,7 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 	while (lst != NULL)
 	{
 		ft_lstadd_back (&l, ft_lstnew(f(lst->content)));
-		if (!l->next)
+		if (!(l->next))
 		{
 			del (l->content);
 			return (NULL);

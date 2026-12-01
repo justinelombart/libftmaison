@@ -12,29 +12,10 @@
 
 #include "libft.h"
 
-int	ft_isalpha(char c)
+int	ft_isalpha(int c)
 {
 	if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))
 		return (1);
 	else
 		return (0);
 }
-
-/*#include <stdio.h>
-
-int main(int argc, char** argv)
-{
-	if (argc != 1)
-		return (0);
-
-	if (ft_isalpha(argv[1][0]))
-	{
-		printf("oui");
-		return(0);
-	}
-	else 
-	{
-		printf("non");
-		return(0);
-	}
-}*/

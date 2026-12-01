@@ -25,7 +25,7 @@ char	*ft_strrchr(const char *s, int c)
 		return (NULL);
 	while (s[i])
 	{
-		if (s[i] == val)
+		if ((unsigned char)s[i] == val)
 			tmp = i + 1;
 		i++;
 	}

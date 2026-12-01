@@ -31,7 +31,7 @@ char	*ft_strnstr(const char *big, const char *little, size_t len)
 				&& big[i + l] && little[l]
 				&& (i + l) < len)
 				l++;
-			if ((int)l == ft_strlen(little))
+			if ((size_t)l == ft_strlen(little))
 			{
 				return ((char *)tmp);
 			}

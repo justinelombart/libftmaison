@@ -20,10 +20,11 @@ char	*ft_strchr(const char *p, int c)
 	i = 0;
 	if (!p)
 		return (NULL);
+	printf("%d\n", c);
 	val = (unsigned char)c;
 	while (p[i] != '\0')
 	{
-		if (p[i] == val)
+		if ((unsigned char)p[i] == val)
 			return ((char *)p + i);
 		i++;
 	}
@@ -31,3 +32,10 @@ char	*ft_strchr(const char *p, int c)
 		return ((char *)p + i);
 	return (NULL);
 }
+// int main (int argc, char **argv)
+// {
+// 	if (argc < 2)
+// 		return (0);
+// 	printf("%s\n", ft_strchr(argv[1], ft_atoi(argv[2])));
+// 	return (0); 
+// }

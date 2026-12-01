@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: justine.lombart <justine.lombart@leader    +#+  +:+       +#+         #
+#    By: nkrifa <nkrifa@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2026/11/30 14:08:04 by justine.lom       #+#    #+#              #
-#    Updated: 2026/11/30 16:20:32 by justine.lom      ###   ########.fr        #
+#    Created: 2026/09/11 20:09:58 by nkrifa            #+#    #+#              #
+#    Updated: 2026/09/15 by nkrifa                                 ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -55,11 +55,12 @@ SRCS        =   ft_isalpha.c \
                 ft_lstadd_front.c \
                 ft_lstsize.c \
                 ft_lstlast.c \
+                
+                # ft_lstclear.c \
                 ft_lstadd_back.c \
-                ft_lstdelone.c \
-                ft_lstclear.c \
-                ft_lstiter.c \
-                ft_lstmap.c \
+                # ft_lstdelone.c \
+                # ft_lstiter.c \
+                # ft_lstmap.c \
 
 OBJS        = $(SRCS:.c=.o)
 
