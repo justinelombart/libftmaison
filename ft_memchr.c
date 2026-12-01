@@ -6,7 +6,7 @@
 /*   By: justine.lombart <justine.lombart@leader    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 09:20:56 by jlombart          #+#    #+#             */
-/*   Updated: 2026/11/20 18:49:00 by justine.lom      ###   ########.fr       */
+/*   Updated: 2026/12/01 16:01:38 by justine.lom      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,5 @@ void	*ft_memchr(const void *s, int c, size_t n)
 			return ((char *)s + i);
 		i++;
 	}
-	if (ptr[i] == val && n != 0)
-		return ((char *)s + i);
 	return (NULL);
 }

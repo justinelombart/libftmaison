@@ -6,7 +6,7 @@
 /*   By: justine.lombart <justine.lombart@leader    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 16:09:09 by jlombart          #+#    #+#             */
-/*   Updated: 2026/11/20 18:50:08 by justine.lom      ###   ########.fr       */
+/*   Updated: 2026/11/30 16:48:54 by justine.lom      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,10 +26,7 @@ char	*ft_strrchr(const char *s, int c)
 	while (s[i])
 	{
 		if (s[i] == val)
-		{
 			tmp = i + 1;
-			printf("%d", tmp);
-		}
 		i++;
 	}
 	if (s[i] == val)

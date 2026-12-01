@@ -6,7 +6,7 @@
 /*   By: justine.lombart <justine.lombart@leader    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 09:19:06 by jlombart          #+#    #+#             */
-/*   Updated: 2026/11/20 18:43:10 by justine.lom      ###   ########.fr       */
+/*   Updated: 2026/12/01 15:45:07 by justine.lom      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,11 @@ void	*ft_memmove(void *dest, const void *src, size_t size )
 
 	pdest = dest;
 	psrc = src;
+	if (dest < src)
+	{
+		ft_memcpy(dest, src, size);
+		return (dest);
+	}
 	while (size > 0)
 	{
 		size--;

@@ -6,7 +6,7 @@
 /*   By: justine.lombart <justine.lombart@leader    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 00:28:20 by justine.lom       #+#    #+#             */
-/*   Updated: 2026/11/18 10:39:19 by justine.lom      ###   ########.fr       */
+/*   Updated: 2026/12/01 16:21:22 by justine.lom      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,11 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 
 	if (!s)
 		return (NULL);
-	if (len > (size_t)ft_strlen(s))
-		len = (size_t)ft_strlen(s);
-	sub = malloc(sizeof(char) * len + 1);
+	if (start >= (unsigned int)ft_strlen(s))
+		return (ft_strdup(""));
+	if (len > (size_t)ft_strlen(s) - start)
+		len = (size_t)ft_strlen(s) - start;
+	sub = malloc(sizeof(char) * (len + 1));
 	if (!sub)
 		return (NULL);
 	l = 0;
