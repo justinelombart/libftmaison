@@ -31,11 +31,16 @@ int	ft_count(char const *s, char c)
 	return (nb);
 }
 
-char	*putstr(int start, int end, char const *src)
+char	*putstr(int i, char const *src, char c)
 {
-	int		i;
+	int		end;
 	char	*str;
+	int		start;
 
+	start = i;
+	while (src[i] && src[i] != c)
+		i++;
+	end = i;
 	str = malloc(sizeof(char) * ((end - start) + 1));
 	if (!str)
 		return (NULL);
@@ -57,13 +62,24 @@ void	freeall(int index, char **src)
 		free(src[index]);
 		index--;
 	}
+	free(src);
+}
+
+char	**add_word(char **final, int index, int i, char const *s, char c)
+{
+	final[index] = putstr(i, s, c);
+	if (!final[index])
+	{
+		freeall(index, final);
+		return (NULL);
+	}
+	return (final);
 }
 
 char	**ft_split(char const *s, char c)
 {
 	char	**final;
 	int		i;
-	int		start;
 	int		index;
 
 	if (!s)
@@ -79,18 +95,14 @@ char	**ft_split(char const *s, char c)
 			i++;
 		if (s[i] && s[i] != c)
 		{
-			start = i;
+			final = add_word(final, index, i, s, c);
+			if (!final)
+				return (NULL);
 			while (s[i] && s[i] != c)
 				i++;
-			final[index] = putstr(start, i, s);
-			if (!final[index])
-			{
-				freeall(index, final);
-				return (NULL);
-			}
 			index++;
 		}
 	}
-	final[ft_count(s, c)] = NULL;
+	final[index] = NULL;
 	return (final);
 }

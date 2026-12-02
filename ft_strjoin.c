@@ -23,12 +23,11 @@ char	*ft_strjoin(char const *s1, char const *s2)
 		return (NULL);
 	l_s1 = ft_strlen(s1);
 	l_s2 = ft_strlen(s2);
-	len = l_s1 + l_s2 + 2;
+	len = l_s1 + l_s2 + 1;
 	join = malloc(sizeof(char) * (len));
 	if (!join)
 		return (NULL);
-	ft_strlcpy(join, s1, l_s1);
-	ft_strlcat(join, s2, len + 1);
-	join[len] = '\0';
+	ft_strlcpy(join, s1, l_s1 + 1);
+	ft_strlcat(join, s2, len);
 	return (join);
 }

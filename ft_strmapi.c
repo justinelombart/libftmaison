@@ -18,7 +18,7 @@ char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
 	char			*sub;
 
 	i = 0;
-	sub = malloc(sizeof(char) * ft_strlen(s));
+	sub = malloc(sizeof(char) * (ft_strlen(s) + 1));
 	if (!sub)
 		return (NULL);
 	while (s[i])

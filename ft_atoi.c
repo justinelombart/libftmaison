@@ -31,8 +31,10 @@ int	ft_atoi(const char *str)
 	}
 	while (str[i] && str[i] >= '0' && str[i] <= '9')
 	{
-		nbr = nbr * 10 + str[i] - '0';
+		nbr = nbr * 10 +(sign * (str[i] - '0'));
+		if (sign == -1 && nbr > 1)
+			nbr *= -1;
 		i++;
 	}
-	return (nbr * sign);
+	return ((int)(nbr));
 }
