@@ -19,7 +19,7 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 	void	*content;
 
 	first = NULL;
-	if (!lst || !f  || !del)
+	if (!lst || !f || !del)
 		return (NULL);
 	while (lst)
 	{

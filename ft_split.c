@@ -54,25 +54,21 @@ char	*putstr(int i, char const *src, char c)
 	return (str);
 }
 
-void	freeall(int index, char **src)
+void	freeall(char **tab, int index)
 {
-	index--;
-	while (index > -1)
-	{
-		free(src[index]);
-		index--;
-	}
-	free(src);
+	while (index > 0)
+		free(tab[--index]);
+	free(tab);
 }
 
-char	**add_word(char **final, int index, int i, char const *s, char c)
+char	**add_word(char **final, int index, char *word)
 {
-	final[index] = putstr(i, s, c);
-	if (!final[index])
+	if (!word)
 	{
-		freeall(index, final);
+		freeall(final, index);
 		return (NULL);
 	}
+	final[index] = word;
 	return (final);
 }
 
@@ -89,20 +85,18 @@ char	**ft_split(char const *s, char c)
 		return (NULL);
 	index = 0;
 	i = 0;
-	while (s[i])
+	while (final && s[i])
 	{
 		while (s[i] == c)
 			i++;
-		if (s[i] && s[i] != c)
+		if (s[i])
 		{
-			final = add_word(final, index, i, s, c);
-			if (!final)
-				return (NULL);
+			final = add_word(final, index++, putstr(i, s, c));
 			while (s[i] && s[i] != c)
 				i++;
-			index++;
 		}
 	}
-	final[index] = NULL;
+	if (final)
+		final[index] = NULL;
 	return (final);
 }
